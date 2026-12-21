@@ -1,0 +1,68 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 1.960434782608695,
+        "y": 7.282333629103815
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 2.617446428564981,
+        "y": 6.311815461395463
+      },
+      "isLocked": false,
+      "linkedName": "score"
+    },
+    {
+      "anchor": {
+        "x": 1.7994764862466721,
+        "y": 3.8136823425022177
+      },
+      "prevControl": {
+        "x": 1.8155723158828745,
+        "y": 5.028917480035492
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Climb Score"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 0.8271812080536917,
+      "maxWaypointRelativePos": 1.0,
+      "constraints": {
+        "maxVelocity": 1.0,
+        "maxAcceleration": 1.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.0,
+    "maxAcceleration": 4.0,
+    "maxAngularVelocity": 360.0,
+    "maxAngularAcceleration": 360.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 180.0
+  },
+  "reversed": false,
+  "folder": null,
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 90.0
+  },
+  "useDefaultConstraints": true
+}

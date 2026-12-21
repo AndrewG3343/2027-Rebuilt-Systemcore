@@ -1,0 +1,54 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.561969831410825,
+        "y": 2.091428571428571
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 2.8778970718722263,
+        "y": 1.3027329192546575
+      },
+      "isLocked": false,
+      "linkedName": "Delayed Start -- flipped"
+    },
+    {
+      "anchor": {
+        "x": 2.724986690328305,
+        "y": 1.7373203194321212
+      },
+      "prevControl": {
+        "x": 2.958376220053238,
+        "y": 2.1477639751552795
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Delay Trench -- flipped"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.0,
+    "maxAcceleration": 4.0,
+    "maxAngularVelocity": 360.0,
+    "maxAngularAcceleration": 360.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0.0,
+    "rotation": -128.955907837759
+  },
+  "reversed": false,
+  "folder": "Flipped",
+  "idealStartingState": {
+    "velocity": 0.0,
+    "rotation": -180.0
+  },
+  "useDefaultConstraints": true
+}

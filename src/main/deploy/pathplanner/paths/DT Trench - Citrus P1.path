@@ -1,0 +1,149 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 4.4504863582443654,
+        "y": 7.53711743772242
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 5.558683274021353,
+        "y": 7.504839857651245
+      },
+      "isLocked": false,
+      "linkedName": "DT Trench"
+    },
+    {
+      "anchor": {
+        "x": 7.858961803020021,
+        "y": 6.097504094593109
+      },
+      "prevControl": {
+        "x": 7.871909845788851,
+        "y": 7.7523013048635825
+      },
+      "nextControl": {
+        "x": 7.845774929115292,
+        "y": 4.412183576324045
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 7.858961803020021,
+        "y": 3.9161076990561865
+      },
+      "prevControl": {
+        "x": 7.858961803020021,
+        "y": 5.84900602870627
+      },
+      "nextControl": {
+        "x": 7.858961803020021,
+        "y": 3.2513152733976423
+      },
+      "isLocked": false,
+      "linkedName": "Citrus Mid"
+    },
+    {
+      "anchor": {
+        "x": 6.568324730282737,
+        "y": 4.0777712867373515
+      },
+      "prevControl": {
+        "x": 6.451729039005535,
+        "y": 3.18784261633206
+      },
+      "nextControl": {
+        "x": 6.63118169875372,
+        "y": 4.5575335984002985
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 5.935255041518388,
+        "y": 7.2358600237247925
+      },
+      "prevControl": {
+        "x": 7.400103393332643,
+        "y": 6.735667903593097
+      },
+      "nextControl": {
+        "x": 5.494128113879004,
+        "y": 7.386488730723606
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 1.960434782608695,
+        "y": 7.282333629103815
+      },
+      "prevControl": {
+        "x": 2.713578317602764,
+        "y": 7.279732955853911
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "score"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 1,
+      "rotationDegrees": -106.45474108070457
+    },
+    {
+      "waypointRelativePos": 2,
+      "rotationDegrees": -106.88932722205845
+    },
+    {
+      "waypointRelativePos": 3.0,
+      "rotationDegrees": 105.54005997327931
+    },
+    {
+      "waypointRelativePos": 3.467131193693694,
+      "rotationDegrees": 99.62588375993279
+    }
+  ],
+  "constraintZones": [
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 0.6667166095890411,
+      "maxWaypointRelativePos": 2.736857876712331,
+      "constraints": {
+        "maxVelocity": 2.5,
+        "maxAcceleration": 2.5,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.0,
+    "maxAcceleration": 4.0,
+    "maxAngularVelocity": 360.0,
+    "maxAngularAcceleration": 360.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 90.0
+  },
+  "reversed": false,
+  "folder": null,
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 180.0
+  },
+  "useDefaultConstraints": true
+}

@@ -1,0 +1,89 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 1.960434782608695,
+        "y": 7.282333629103815
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 0.8477111638938233,
+        "y": 7.5886017453324115
+      },
+      "isLocked": false,
+      "linkedName": "score"
+    },
+    {
+      "anchor": {
+        "x": 0.5,
+        "y": 6.992608695652174
+      },
+      "prevControl": {
+        "x": 0.5029669267933424,
+        "y": 7.242591089723042
+      },
+      "nextControl": {
+        "x": 0.488768299146754,
+        "y": 6.046266684422715
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 0.9233000000000002,
+        "y": 5.357708333333332
+      },
+      "prevControl": {
+        "x": 0.9332774445275491,
+        "y": 5.607509155190867
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Depot"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 1,
+      "rotationDegrees": -90.0
+    }
+  ],
+  "constraintZones": [
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 0.9261744966442941,
+      "maxWaypointRelativePos": 2.0,
+      "constraints": {
+        "maxVelocity": 1.0,
+        "maxAcceleration": 1.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.0,
+    "maxAcceleration": 4.0,
+    "maxAngularVelocity": 360.0,
+    "maxAngularAcceleration": 360.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": -90.15299105426276
+  },
+  "reversed": false,
+  "folder": null,
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 90.0
+  },
+  "useDefaultConstraints": true
+}

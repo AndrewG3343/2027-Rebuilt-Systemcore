@@ -1,0 +1,115 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 4.31061684460261,
+        "y": 0.7157888493475684
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 5.4108679450122406,
+        "y": 0.711218508037241
+      },
+      "isLocked": false,
+      "linkedName": "OT trench"
+    },
+    {
+      "anchor": {
+        "x": 5.910521523178808,
+        "y": 0.7
+      },
+      "prevControl": {
+        "x": 5.068369205298013,
+        "y": 0.6736506622516559
+      },
+      "nextControl": {
+        "x": 6.50312334982574,
+        "y": 0.7185413794500958
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 7.773853153935185,
+        "y": 2.1855047019675933
+      },
+      "prevControl": {
+        "x": 7.773853153935185,
+        "y": 1.2893456188936825
+      },
+      "nextControl": {
+        "x": 7.773853153935185,
+        "y": 2.6300444328616814
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 7.773853153935185,
+        "y": 5.123990066225166
+      },
+      "prevControl": {
+        "x": 7.777307089701054,
+        "y": 4.470494076735362
+      },
+      "nextControl": {
+        "x": 7.761804635761589,
+        "y": 7.403609271523179
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 1.960434782608695,
+        "y": 7.282333629103815
+      },
+      "prevControl": {
+        "x": 2.4758900806219404,
+        "y": 7.2895935628786495
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "score"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 1.5566306203756464,
+      "rotationDegrees": 66.30537424911677
+    },
+    {
+      "waypointRelativePos": 2,
+      "rotationDegrees": 90.0
+    },
+    {
+      "waypointRelativePos": 3,
+      "rotationDegrees": 90.0
+    }
+  ],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 3.0,
+    "maxAcceleration": 3.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 90.0
+  },
+  "reversed": false,
+  "folder": null,
+  "idealStartingState": {
+    "velocity": 0.0,
+    "rotation": 90.0
+  },
+  "useDefaultConstraints": false
+}

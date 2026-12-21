@@ -1,0 +1,87 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 7.795173025732032,
+        "y": 3.3951907719609586
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 7.014525288376221,
+        "y": 2.6386867790594506
+      },
+      "isLocked": false,
+      "linkedName": "Middle -- flipped"
+    },
+    {
+      "anchor": {
+        "x": 5.968296362023071,
+        "y": 2.678926353149956
+      },
+      "prevControl": {
+        "x": 6.861614906832298,
+        "y": 2.703070097604259
+      },
+      "nextControl": {
+        "x": 4.922449340747929,
+        "y": 2.6506602174398175
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 1.5338952972493338,
+        "y": 1.8660869565217402
+      },
+      "prevControl": {
+        "x": 2.523788819875776,
+        "y": 2.9606033717834963
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Bump Score Far -- flipped"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 1.0,
+      "rotationDegrees": -167.0053832080837
+    }
+  ],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [
+    {
+      "name": "Vision OFF",
+      "waypointRelativePos": 0.9735099337748344,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "Vision OFF"
+        }
+      }
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 4.0,
+    "maxAcceleration": 4.0,
+    "maxAngularVelocity": 360.0,
+    "maxAngularAcceleration": 360.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0.0,
+    "rotation": -140.01311375503585
+  },
+  "reversed": false,
+  "folder": "Flipped",
+  "idealStartingState": {
+    "velocity": 0.0,
+    "rotation": 90.0
+  },
+  "useDefaultConstraints": true
+}

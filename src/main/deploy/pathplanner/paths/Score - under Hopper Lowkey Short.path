@@ -1,0 +1,196 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 2.7330346051464063,
+        "y": 5.230115350488021
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 1.9739083333333336,
+        "y": 7.632766666666667
+      },
+      "isLocked": false,
+      "linkedName": "Bump Score"
+    },
+    {
+      "anchor": {
+        "x": 4.109228039041703,
+        "y": 7.4
+      },
+      "prevControl": {
+        "x": 3.4498809857690613,
+        "y": 7.302530267209628
+      },
+      "nextControl": {
+        "x": 4.570854836707819,
+        "y": 7.468241209836402
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 6.992010265531994,
+        "y": 7.005
+      },
+      "prevControl": {
+        "x": 6.334535551525297,
+        "y": 7.477706240699405
+      },
+      "nextControl": {
+        "x": 7.910212306192862,
+        "y": 6.3448379806909205
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 7.87796357615894,
+        "y": 5.661225165562914
+      },
+      "prevControl": {
+        "x": 8.14975001617824,
+        "y": 5.9902298034810135
+      },
+      "nextControl": {
+        "x": 7.7187432144098675,
+        "y": 5.468484727656142
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 6.266069210292812,
+        "y": 5.455456965394854
+      },
+      "prevControl": {
+        "x": 7.264010647737356,
+        "y": 5.415217391304347
+      },
+      "nextControl": {
+        "x": 6.016272201605775,
+        "y": 5.465529425422557
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 2.3789263531499554,
+        "y": 5.479600709849157
+      },
+      "prevControl": {
+        "x": 2.6289263531499554,
+        "y": 5.479600709849157
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 1.0,
+      "rotationDegrees": 0.0
+    },
+    {
+      "waypointRelativePos": 3.0,
+      "rotationDegrees": -100.06068979532289
+    },
+    {
+      "waypointRelativePos": 3.7250996015936213,
+      "rotationDegrees": 174.19327309446854
+    },
+    {
+      "waypointRelativePos": 4.5,
+      "rotationDegrees": 167.0078968724261
+    }
+  ],
+  "constraintZones": [
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 2.0553691275167845,
+      "maxWaypointRelativePos": 3.6589403973509995,
+      "constraints": {
+        "maxVelocity": 3.0,
+        "maxAcceleration": 3.5,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    },
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 0,
+      "maxWaypointRelativePos": 1.208609271523178,
+      "constraints": {
+        "maxVelocity": 2.0,
+        "maxAcceleration": 2.0,
+        "maxAngularVelocity": 180.0,
+        "maxAngularAcceleration": 180.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [
+    {
+      "name": "Vision OFF",
+      "waypointRelativePos": 0.12,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "Vision OFF"
+        }
+      }
+    },
+    {
+      "name": "Vision ON",
+      "waypointRelativePos": 3.523489932885905,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "Vision ON"
+        }
+      }
+    },
+    {
+      "name": "Vision OFF",
+      "waypointRelativePos": 4.328859060402687,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "Vision OFF"
+        }
+      }
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 4.0,
+    "maxAcceleration": 4.0,
+    "maxAngularVelocity": 360.0,
+    "maxAngularAcceleration": 360.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 137.12109639666144
+  },
+  "reversed": false,
+  "folder": null,
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 137.12
+  },
+  "useDefaultConstraints": true
+}
