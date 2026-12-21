@@ -544,7 +544,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
 
     @Override
     public void addVisionMeasurement(Pose2d visionRobotPoseMeters, double timestampSeconds) {
-        super.addVisionMeasurement(visionRobotPoseMeters, Utils.getCurrentTimeSeconds());
+        super.addVisionMeasurement(visionRobotPoseMeters, timestampSeconds);
     }
 
     /**
@@ -568,7 +568,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
             Pose2d visionRobotPoseMeters,
             double timestampSeconds,
             Matrix<N3, N1> visionMeasurementStdDevs) {
-        super.addVisionMeasurement(visionRobotPoseMeters, Utils.getCurrentTimeSeconds(),
+        super.addVisionMeasurement(visionRobotPoseMeters, timestampSeconds,
                 visionMeasurementStdDevs);
     }
 
@@ -646,7 +646,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
      */
     @Override
     public Optional<Pose2d> samplePoseAt(double timestampSeconds) {
-        return super.samplePoseAt(Utils.getCurrentTimeSeconds());
+        return super.samplePoseAt(timestampSeconds);
     }
 
     public Command driveFieldRelative(double vx, double vy, double omega) {

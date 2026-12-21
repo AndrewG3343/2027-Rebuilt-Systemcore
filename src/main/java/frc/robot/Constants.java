@@ -6,6 +6,8 @@ package frc.robot;
 
 import static org.wpilib.units.Units.Seconds;
 
+import org.wpilib.hardware.bus.CANPort;
+
 import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.configs.CurrentLimitsConfigs;
 import com.ctre.phoenix6.configs.MotorOutputConfigs;
@@ -73,7 +75,7 @@ public final class Constants {
         }
 
         public static final CANBus kCanivoreCANbus = new CANBus("canivore");
-        public static final CANBus kCANBus0 = new CANBus("can_s0");
+        public static final CANBus kCANBus0 = new CANBus(CANPort.CAN_S0);
         
 
         public static class OperatorConstants {
