@@ -6,28 +6,26 @@ package frc.robot;
 
 import static org.wpilib.units.Units.Seconds;
 
+import org.wpilib.backend.NetworkTablesTelemetryBackend;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.CommandScheduler;
+import org.wpilib.driverstation.RobotState;
+import org.wpilib.epilogue.Epilogue;
+import org.wpilib.epilogue.Logged;
+import org.wpilib.epilogue.logging.errors.ErrorHandler;
+import org.wpilib.framework.TimedRobot;
+import org.wpilib.hardware.bus.CANPort;
+import org.wpilib.networktables.NetworkTableInstance;
+import org.wpilib.system.RobotController;
+import org.wpilib.telemetry.MultiTelemetryBackend;
+import org.wpilib.telemetry.TelemetryTable;
+
 import com.ctre.phoenix6.HootAutoReplay;
 import com.ctre.phoenix6.HootTelemetryBackend;
 import com.ctre.phoenix6.SignalLogger;
+import com.limelightvision.IMUMode;
 import com.pathplanner.lib.commands.FollowPathCommand;
 
-import org.wpilib.epilogue.Epilogue;
-import org.wpilib.epilogue.Logged;
-import org.wpilib.backend.NetworkTablesTelemetryBackend;
-import org.wpilib.hardware.bus.CANPort;
-import org.wpilib.telemetry.MultiTelemetryBackend;
-import org.wpilib.telemetry.TelemetryTable;
-import org.wpilib.epilogue.logging.errors.ErrorHandler;
-import org.wpilib.networktables.NetworkTableInstance;
-import org.wpilib.driverstation.MatchState;
-import org.wpilib.driverstation.RobotState;
-import org.wpilib.driverstation.Alliance;
-import org.wpilib.driverstation.MatchType;
-import org.wpilib.driverstation.DriverStationErrors;
-import org.wpilib.system.RobotController;
-import org.wpilib.framework.TimedRobot;
-import org.wpilib.command2.Command;
-import org.wpilib.command2.CommandScheduler;
 import frc.robot.util.SOTMBetterThanGabe;
 import frc.robot.util.SudoSubsystem;
 import frc.robot.util.VisionUtil;
@@ -86,7 +84,8 @@ public class Robot extends TimedRobot {
     public void robotPeriodic() {
         var start = RobotController.getTime();
         SignalLogger.writeDouble("Battey Voltage", RobotController.getBatteryVoltage());
-        SignalLogger.writeDouble("Robot/CANBusUtilization", RobotController.getCANStatus(CANPort.CAN_S0).percentBusUtilization);
+        SignalLogger.writeDouble("Robot/CANBusUtilization",
+                RobotController.getCANStatus(CANPort.CAN_S0).percentBusUtilization);
         if (RobotState.isEnabled()) {
             SudoSubsystem.periodicAll();
         }
@@ -107,7 +106,7 @@ public class Robot extends TimedRobot {
     public void disabledInit() {
         if (hasEnabled)
             SignalLogger.stop();
-        robotContainer.periodicSetIMUs(false);
+        robotContainer.periodicSetIMUs(IMUMode.EXTERNAL);
     }
 
     @Override
@@ -125,7 +124,7 @@ public class Robot extends TimedRobot {
         if (warmupCommand != null)
             warmupCommand.cancel();
         hasEnabled = true;
-        robotContainer.periodicSetIMUs(true);
+        robotContainer.periodicSetIMUs(IMUMode.INTERNAL_EXTERNAL_ASSIST);
         CommandScheduler.getInstance().schedule(autonomousCommand = robotContainer.getAutonomousCommand());
     }
 
@@ -143,7 +142,7 @@ public class Robot extends TimedRobot {
     @Override
     public void teleopInit() {
         hasEnabled = true;
-        robotContainer.periodicSetIMUs(true);
+        robotContainer.periodicSetIMUs(IMUMode.INTERNAL_EXTERNAL_ASSIST);
         if (autonomousCommand != null) {
             CommandScheduler.getInstance().cancel(autonomousCommand);
         }

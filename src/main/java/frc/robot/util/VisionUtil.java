@@ -5,47 +5,45 @@ import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.DoubleFunction;
 
-import com.ctre.phoenix6.SignalLogger;
-
-import org.wpilib.math.geometry.Rotation2d;
-import org.wpilib.math.kinematics.ChassisVelocities;
-import org.wpilib.driverstation.MatchState;
-import org.wpilib.driverstation.RobotState;
-import org.wpilib.driverstation.Alliance;
-import org.wpilib.driverstation.MatchType;
-import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.Commands;
-import frc.robot.subsystems.Limelightcamera;
+import org.wpilib.driverstation.DriverStationErrors;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.kinematics.ChassisVelocities;
+
+import com.ctre.phoenix6.SignalLogger;
+import com.limelightvision.IMUMode;
 import com.limelightvision.PoseEstimate;
 
+import frc.robot.subsystems.LimelightCamera;
+
 public class VisionUtil {
-    public static HashMap<Limelightcamera, DoubleFunction<Optional<PoseEstimate>>> poseSources = new HashMap<>();
+    public static HashMap<LimelightCamera, DoubleFunction<Optional<PoseEstimate>>> poseSources = new HashMap<>();
     public static boolean requestingSeed = false;
 
-    public static void registerPoseSource(Limelightcamera ll, DoubleFunction<Optional<PoseEstimate>> source) {
+    public static void registerPoseSource(LimelightCamera ll, DoubleFunction<Optional<PoseEstimate>> source) {
         poseSources.put(ll, source);
         DriverStationErrors.reportWarning("Limelight " + ll + " registered", false);
     }
 
     public static void seedIMUs(double driveDeg) {
         for (var l : poseSources.keySet()) {
-            l.seedSolverYaw(driveDeg);
+            l.setRobotOrientation(driveDeg);
         }
     }
 
-    public static void setLLIMUModes(boolean on) {
+    public static void setLLIMUModes(IMUMode mode) {
         for (var l : poseSources.keySet()) {
-            SignalLogger.writeInteger("VisionUtil/Limelights/" + l.getName() + "/imumode", on ? 4 : 1);
-            l.setIMUMode(on);
+            SignalLogger.writeString("VisionUtil/Limelights/" + l.getName() + "/imumode", mode.name());
+            l.setIMUMode(mode);
         }
     }
 
-    public static Limelightcamera[] registeredLimelights() {
-        return poseSources.keySet().toArray(Limelightcamera[]::new);
+    public static LimelightCamera[] registeredLimelights() {
+        return poseSources.keySet().toArray(LimelightCamera[]::new);
     }
 
-    public static DoubleFunction<Optional<PoseEstimate>> removeSource(Limelightcamera ll) {
+    public static DoubleFunction<Optional<PoseEstimate>> removeSource(LimelightCamera ll) {
         return poseSources.remove(ll);
     }
 
@@ -53,7 +51,7 @@ public class VisionUtil {
         poseSources.clear();
     }
 
-    public static Optional<PoseEstimate> getPoseFromSource(Limelightcamera ll, double driveYawRad) {
+    public static Optional<PoseEstimate> getPoseFromSource(LimelightCamera ll, double driveYawRad) {
         return poseSources.get(ll).apply(driveYawRad);
     }
 
