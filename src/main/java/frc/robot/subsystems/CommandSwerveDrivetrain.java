@@ -29,7 +29,7 @@ import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.kinematics.ChassisVelocities;
 import org.wpilib.math.numbers.N1;
 import org.wpilib.math.numbers.N3;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.Frequency;
 import org.wpilib.driverstation.MatchState;
@@ -433,7 +433,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
         );
 
         angleController.enableContinuousInput(-Math.PI, Math.PI);
-        angleController.setTolerance(Units.degreesToRadians(1));
+        angleController.setTolerance(UnitConversions.degreesToRadians(1));
     }
 
     public double getDistFromHub() {
