@@ -12,7 +12,7 @@ import org.wpilib.math.linalg.VecBuilder;
 import org.wpilib.math.linalg.Vector;
 import org.wpilib.math.numbers.N1;
 import org.wpilib.math.numbers.N4;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.AngularVelocity;
 import org.wpilib.units.measure.Current;
@@ -304,7 +304,7 @@ public class ShooterSquared {
     public Command shootCommand(DoubleSupplier distFromHubMetres, Supplier<ShooterTable> table) {
         return Commands.runOnce(() -> {
             var ste = new Vector<>(
-                    table.get().getShooterTable().get(Units.metersToFeet(distFromHubMetres.getAsDouble())));
+                    table.get().getShooterTable().get(UnitConversions.metersToFeet(distFromHubMetres.getAsDouble())));
             var vf = ste.get(1);
             var vk = ste.get(2);
             var vr = ste.get(3);
@@ -327,7 +327,7 @@ public class ShooterSquared {
     public Command shootCommand(DoubleSupplier distFromHubMetres, Supplier<ShooterTable> table, double vBusK) {
         return Commands.runOnce(() -> {
             var ste = new Vector<>(
-                    table.get().getShooterTable().get(Units.metersToFeet(distFromHubMetres.getAsDouble())));
+                    table.get().getShooterTable().get(UnitConversions.metersToFeet(distFromHubMetres.getAsDouble())));
             var vf = ste.get(1);
             var vr = ste.get(3);
             hood.runPivotToPosition(Rotations.of(ste.get(0)).times(ShooterConstants.HOOD_RATIO));
@@ -343,7 +343,7 @@ public class ShooterSquared {
     }
 public double getShooterTableAngle(double distFromHubMeters2, Supplier<ShooterTable> table){
      var ste = new Vector<>(
-                    table.get().getShooterTable().get(Units.metersToFeet(distFromHubMeters2)));
+                    table.get().getShooterTable().get(UnitConversions.metersToFeet(distFromHubMeters2)));
     return ste.get(0);
 }
     public Shooter getShooter(boolean left) {

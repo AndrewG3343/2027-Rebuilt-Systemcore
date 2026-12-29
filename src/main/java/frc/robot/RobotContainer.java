@@ -32,7 +32,7 @@ import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.linalg.VecBuilder;
 import org.wpilib.math.linalg.Vector;
 import org.wpilib.math.numbers.N3;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 import org.wpilib.tunable.Selectable;
 import org.wpilib.tunable.Tunables;
 import org.wpilib.units.measure.Distance;
@@ -41,8 +41,8 @@ import org.wpilib.units.measure.Time;
 import com.ctre.phoenix6.SignalLogger;
 import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
 import com.ctre.phoenix6.swerve.SwerveRequest;
-import com.limelightvision.IMUMode;
-import com.limelightvision.PoseEstimate;
+import org.wpilib.drivers.vision.limelight.IMUMode;
+import org.wpilib.drivers.vision.limelight.PoseEstimate;
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
 
@@ -164,7 +164,7 @@ public class RobotContainer {
     }
 
     public void checkPigeon() {
-        pigeonConnected = drivetrain.getPigeon2().isConnected();
+        pigeonConnected = drivetrain.getPigeon().isConnected();
     }
 
     public void updateSOTM() {
@@ -607,7 +607,7 @@ public class RobotContainer {
     }
 
     public double getDistToShuttleFeet() {
-        return Units.metersToFeet(
+        return UnitConversions.metersToFeet(
                 shooterSquared.getShuttleMode().isLeft()
                         ? drivetrain.distFromPose(Constants.getShuttlePoseDepot())
                         : drivetrain.distFromPose(Constants.getShuttlePoseOutpost()));
@@ -813,7 +813,7 @@ public class RobotContainer {
     }
 
     public double dashboardDistFromHub() {
-        return Units.metersToFeet(drivetrain.getDistFromHub());
+        return UnitConversions.metersToFeet(drivetrain.getDistFromHub());
     }
 
     public void nudgeManualFeet(double delta) {

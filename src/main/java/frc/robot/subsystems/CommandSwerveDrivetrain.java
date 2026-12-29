@@ -29,7 +29,7 @@ import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.kinematics.ChassisVelocities;
 import org.wpilib.math.numbers.N1;
 import org.wpilib.math.numbers.N3;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.Frequency;
 import org.wpilib.driverstation.MatchState;
@@ -118,7 +118,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
                     // Log state with SignalLogger class
                     state -> SignalLogger.writeString("SysIdTranslation_State", state.toString())),
             new SysIdRoutine.Mechanism(
-                    output -> setControl(m_translationCharacterization.withVolts(output)),
+                    output -> setControl(m_translationCharacterization.withVoltage(output)),
                     null,
                     this));
 
@@ -134,7 +134,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
                     // Log state with SignalLogger class
                     state -> SignalLogger.writeString("SysIdSteer_State", state.toString())),
             new SysIdRoutine.Mechanism(
-                    volts -> setControl(m_steerCharacterization.withVolts(volts)),
+                    volts -> setControl(m_steerCharacterization.withVoltage(volts)),
                     null,
                     this));
 
@@ -433,7 +433,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
         );
 
         angleController.enableContinuousInput(-Math.PI, Math.PI);
-        angleController.setTolerance(Units.degreesToRadians(1));
+        angleController.setTolerance(UnitConversions.degreesToRadians(1));
     }
 
     public double getDistFromHub() {
@@ -469,10 +469,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
          */
         if (!m_hasAppliedOperatorPerspective || RobotState.isDisabled()) {
             MatchState.getAlliance().ifPresent(allianceColor -> {
-                setOperatorForwardDirection(
-                        allianceColor == Alliance.RED
-                                ? kRedAlliancePerspectiveRotation
-                                : kBlueAlliancePerspectiveRotation);
+                setOperatorForwardDirection(allianceColor);
                 m_hasAppliedOperatorPerspective = true;
             });
         }

@@ -23,7 +23,7 @@ import org.wpilib.telemetry.TelemetryTable;
 import com.ctre.phoenix6.HootAutoReplay;
 import com.ctre.phoenix6.HootTelemetryBackend;
 import com.ctre.phoenix6.SignalLogger;
-import com.limelightvision.IMUMode;
+import org.wpilib.drivers.vision.limelight.IMUMode;
 import com.pathplanner.lib.commands.FollowPathCommand;
 
 import frc.robot.util.SOTMBetterThanGabe;
@@ -103,7 +103,7 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void disabledInit() {
+    public void disabledStart() {
         if (hasEnabled)
             SignalLogger.stop();
         robotContainer.periodicSetIMUs(IMUMode.EXTERNAL);
@@ -114,13 +114,13 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void disabledExit() {
+    public void disabledEnd() {
         if (hasEnabled)
             SignalLogger.start();
     }
 
     @Override
-    public void autonomousInit() {
+    public void autonomousStart() {
         if (warmupCommand != null)
             warmupCommand.cancel();
         hasEnabled = true;
@@ -134,13 +134,13 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void autonomousExit() {
+    public void autonomousEnd() {
         if (RobotState.isFMSAttached())
             robotContainer.captureRewinds(20);
     }
 
     @Override
-    public void teleopInit() {
+    public void teleopStart() {
         hasEnabled = true;
         robotContainer.periodicSetIMUs(IMUMode.INTERNAL_EXTERNAL_ASSIST);
         if (autonomousCommand != null) {
@@ -156,14 +156,14 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void teleopExit() {
+    public void teleopEnd() {
         if (RobotState.isFMSAttached()) {
             robotContainer.captureRewinds(140);
         }
     }
 
     @Override
-    public void utilityInit() {
+    public void utilityStart() {
         CommandScheduler.getInstance().cancelAll();
     }
 
@@ -172,7 +172,7 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void utilityExit() {
+    public void utilityEnd() {
     }
 
     @Override
