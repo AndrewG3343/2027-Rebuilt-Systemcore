@@ -6,7 +6,7 @@ import org.wpilib.epilogue.CustomLoggerFor;
 import org.wpilib.epilogue.logging.ClassSpecificLogger;
 import org.wpilib.telemetry.TelemetryTable;
 import org.wpilib.math.geometry.Pose2d;
-import com.limelightvision.PoseEstimate;
+import org.wpilib.drivers.vision.limelight.PoseEstimate;
 
 @CustomLoggerFor(PoseEstimate.class)
 public class PoseEstimateLogger extends ClassSpecificLogger<PoseEstimate> {

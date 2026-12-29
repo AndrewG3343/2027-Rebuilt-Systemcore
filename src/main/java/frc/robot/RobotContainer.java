@@ -41,8 +41,8 @@ import org.wpilib.units.measure.Time;
 import com.ctre.phoenix6.SignalLogger;
 import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
 import com.ctre.phoenix6.swerve.SwerveRequest;
-import com.limelightvision.IMUMode;
-import com.limelightvision.PoseEstimate;
+import org.wpilib.drivers.vision.limelight.IMUMode;
+import org.wpilib.drivers.vision.limelight.PoseEstimate;
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
 
@@ -164,7 +164,7 @@ public class RobotContainer {
     }
 
     public void checkPigeon() {
-        pigeonConnected = drivetrain.getPigeon2().isConnected();
+        pigeonConnected = drivetrain.getPigeon().isConnected();
     }
 
     public void updateSOTM() {

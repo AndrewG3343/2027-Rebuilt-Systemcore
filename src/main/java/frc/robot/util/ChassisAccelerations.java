@@ -28,7 +28,7 @@ public class ChassisAccelerations {
             double omegaRadiansPerSecondSquared) {
         this.axMetersPerSecondSquared = axMetersPerSecondSquared;
         this.ayMetersPerSecondSquared = ayMetersPerSecondSquared;
-        this.omegaSquared = omegaRadiansPerSecondSquared;
+        this.omegaRadiansPerSecondSquared = omegaRadiansPerSecondSquared;
     }
 
     /**
@@ -44,6 +44,6 @@ public class ChassisAccelerations {
     public ChassisAccelerations(ChassisVelocities speed, ChassisVelocities previousSpeed, double dt) {
         this.axMetersPerSecondSquared = (speed.vx - previousSpeed.vx) / dt;
         this.ayMetersPerSecondSquared = (speed.vy - previousSpeed.vy) / dt;
-        this.omegaSquared = (speed.omega - previousSpeed.omega) / dt;
+        this.omegaRadiansPerSecondSquared = (speed.omega - previousSpeed.omega) / dt;
     }
 }

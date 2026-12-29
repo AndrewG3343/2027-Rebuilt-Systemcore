@@ -12,8 +12,8 @@ import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.kinematics.ChassisVelocities;
 
 import com.ctre.phoenix6.SignalLogger;
-import com.limelightvision.IMUMode;
-import com.limelightvision.PoseEstimate;
+import org.wpilib.drivers.vision.limelight.IMUMode;
+import org.wpilib.drivers.vision.limelight.PoseEstimate;
 
 import frc.robot.subsystems.LimelightCamera;
 

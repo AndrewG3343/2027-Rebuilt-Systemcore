@@ -23,7 +23,7 @@ import org.wpilib.telemetry.TelemetryTable;
 import com.ctre.phoenix6.HootAutoReplay;
 import com.ctre.phoenix6.HootTelemetryBackend;
 import com.ctre.phoenix6.SignalLogger;
-import com.limelightvision.IMUMode;
+import org.wpilib.drivers.vision.limelight.IMUMode;
 import com.pathplanner.lib.commands.FollowPathCommand;
 
 import frc.robot.util.SOTMBetterThanGabe;
